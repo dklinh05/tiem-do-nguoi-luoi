@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff9f4" />
+  <title>Tiệm Đồ Người Lười — Tủ đồ đánh số theo clip</title>
+  <meta name="description" content="Tủ đồ gia dụng & decor xinh xắn đánh số sẵn theo clip của Tiệm Đồ Người Lười. Gõ mã số clip là ra ngay link chính hãng." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dklinh05.github.io/tiem-do-nguoi-luoi/" />
+  <meta property="og:title" content="Tiệm Đồ Người Lười — Tủ đồ đánh số theo clip" />
+  <meta property="og:description" content="Đồ tiện ích sống nhàn cho team bận rộn · tìm theo mã clip #01–#12 cực nhanh." />
+  <meta property="og:image" content="https://dklinh05.github.io/tiem-do-nguoi-luoi/assets/avatar.png" />
+  <link rel="icon" href="./assets/avatar.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Mali:wght@600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Bảng màu riêng rút từ avatar mèo của Tiệm Đồ Người Lười: Kem sữa · Cam đào · Hồng dâu · Matcha */
+      --bg: #fff9f4;
+      --grid-line: rgba(235, 148, 173, 0.14);
+      --surface: #ffffff;
+      --surface-soft: #fff3ec;
+      --ink: #3d282c;
+      --ink-2: #694f54;
+      --muted: #967c80;
+      --border: #ecd7d2;
+      --border-strong: #3d282c;
+
+      --rose: #ff9ec4;
+      --rose-soft: #ffe4ef;
+      --rose-deep: #d94c84;
+      --peach: #ffb997;
+      --peach-soft: #ffece1;
+      --matcha: #cae8ce;
+      --matcha-soft: #eaf7ec;
+      --butter: #ffefb3;
+
+      --shadow-pink: #f5c6d8;
+      --shadow-peach: #f2d2c0;
+      --shadow-matcha: #cbe0ce;
+
+      --font: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --mono: 'Space Mono', ui-monospace, monospace;
+      --hand: 'Mali', cursive;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* Nền sổ tay kẻ ô ca-rô hồng sữa & ánh đào nhẹ (bản sắc văn phòng phẩm Y2K Hàn-Nhật) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 6% 4%, rgba(255, 185, 151, 0.25), transparent 36%),
+        radial-gradient(circle at 96% 12%, rgba(255, 158, 196, 0.22), transparent 34%),
+        radial-gradient(circle at 86% 92%, rgba(202, 232, 206, 0.26), transparent 38%);
+      background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 468px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(12px + var(--safe-top)) 14px calc(36px + var(--safe-bottom));
+    }
+
+    /* === 1. COMPACT HEADER (Chuẩn cả máy nhỏ 360px, nhẹ mắt) === */
+    .header-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.2px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 4px 14px -8px rgba(61, 40, 44, 0.14);
+      margin-bottom: 10px;
+    }
+
+    .avatar-box {
+      width: 54px;
+      height: 54px;
+      flex: none;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--butter);
+      border: 1.7px solid var(--border-strong);
+      transform: rotate(-2.5deg);
+      box-shadow: 2.5px 2.5px 0 var(--shadow-peach);
+      transition: transform 0.16s ease;
+    }
+
+    .avatar-box:active {
+      transform: rotate(0deg) scale(0.95);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .header-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .items-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      background: var(--matcha);
+      color: var(--ink);
+      border: 1.2px solid var(--border-strong);
+      white-space: nowrap;
+      flex: none;
+    }
+
+    .handle-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      min-width: 0;
+    }
+
+    .handle-btn {
+      border: 0;
+      background: var(--rose-soft);
+      color: var(--rose-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    /* === 2. STICKY SEARCH SIÊU GỌN (~54px duy nhất) === */
+    .search-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 4px 0 8px;
+      background: linear-gradient(180deg, rgba(255, 249, 244, 0.97) 78%, rgba(255, 249, 244, 0));
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      padding: 0 12px;
+      background: var(--surface);
+      border: 1.7px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 2.5px 2.5px 0 var(--shadow-pink);
+      transition: box-shadow 0.15s ease;
+    }
+
+    .search-wrap:focus-within {
+      box-shadow: 2.5px 2.5px 0 var(--rose);
+    }
+
+    .search-ic {
+      width: 17px;
+      height: 17px;
+      color: var(--rose-deep);
+      margin-right: 8px;
+      flex: none;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .search-wrap input::placeholder {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .clear-btn {
+      border: 1.2px solid var(--border-strong);
+      background: var(--rose-soft);
+      color: var(--ink);
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      margin-left: 6px;
+    }
+
+    .clear-btn[hidden] {
+      display: none !important;
+    }
+
+    /* Thanh danh mục duy nhất (không sticky để màn hình cuộn rộng tối đa) */
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 2px 0 12px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .cats {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+      padding: 2px 0;
+    }
+
+    .cats::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      flex: none;
+      border: 1.2px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .cat-btn:active {
+      transform: scale(0.95);
+    }
+
+    .cat-btn.active {
+      background: var(--rose);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: 1.5px 1.5px 0 var(--border-strong);
+    }
+
+    .cat-btn.saved-tab {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose-deep);
+    }
+
+    .cat-btn.saved-tab.active {
+      background: var(--rose);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.2px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      flex: none;
+    }
+
+    .v-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      width: 27px;
+      height: 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .v-btn.active {
+      background: var(--butter);
+      color: var(--ink);
+    }
+
+    .v-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* === 3. KHUNG GHIM "VỪA LÊN CLIP GẦN NHẤT" (Thoáng, không tràn chữ trên 360px) === */
+    .spotlight {
+      margin: 0 0 14px;
+      padding: 10px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff1e8 0%, #ffeaf3 100%);
+      border: 1.4px dashed rgba(217, 76, 132, 0.42);
+    }
+
+    .spotlight[hidden] {
+      display: none !important;
+    }
+
+    .spot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .spot-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--hand);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rose-deep);
+      box-shadow: 0 0 0 3px rgba(217, 76, 132, 0.2);
+      display: inline-block;
+    }
+
+    .spot-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--rose-deep);
+    }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .spot-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1.2px solid #f0cfd9;
+      border-radius: 14px;
+      padding: 8px;
+      gap: 7px;
+      box-shadow: 0 4px 12px -8px rgba(61, 40, 44, 0.18);
+      transition: transform 0.14s ease;
+    }
+
+    .spot-card:active {
+      transform: scale(0.97);
+    }
+
+    .spot-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .spot-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex: none;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .spot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spot-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .spot-code-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .spot-code {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: var(--butter);
+      border: 1.2px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .spot-price {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      white-space: nowrap;
+    }
+
+    .spot-name {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .spot-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 8px;
+      border-radius: 9px;
+      background: var(--rose);
+      border: 1.3px solid var(--border-strong);
+      box-shadow: 1.5px 1.5px 0 var(--border-strong);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* === 4. THANH PHỤ & DANH SÁCH SẢN PHẨM (Viền mảnh thoáng mắt, nhấn vào tem & nút mua) === */
+    .list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2px 2px 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sort-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline dashed rgba(61, 40, 44, 0.35);
+      text-underline-offset: 3px;
+    }
+
+    .items {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .items.grid-mode {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .card {
+      display: flex;
+      gap: 11px;
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.2px solid var(--border);
+      box-shadow: 0 4px 14px -9px rgba(61, 40, 44, 0.16);
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .card:hover {
+      border-color: #dfbec6;
+    }
+
+    .card:active {
+      transform: scale(0.985);
+    }
+
+    .card.highlight-pulse {
+      background: #fff4f8;
+      border-color: var(--rose-deep);
+      box-shadow: 0 0 0 3px var(--rose-soft);
+    }
+
+    .thumb-box {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      flex: none;
+      border-radius: 12px;
+      overflow: visible;
+    }
+
+    .thumb-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #f0dfd9;
+      background: #fff;
+    }
+
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Tem mã số monospace — giữ viền Y2K sắc nét làm điểm nhấn */
+    .code-tag {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 5.5px;
+      border-radius: 7px;
+      color: var(--ink);
+      border: 1.3px solid var(--border-strong);
+      line-height: 1.25;
+      z-index: 2;
+    }
+
+    .tag-0 { background: var(--butter); }
+    .tag-1 { background: var(--rose-soft); }
+    .tag-2 { background: var(--matcha); }
+    .tag-3 { background: var(--peach-soft); }
+
+    .card-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .b-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--ink-2);
+    }
+
+    .b-proof {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      background: var(--matcha-soft);
+      color: #2f5e37;
+    }
+
+    .heart-btn {
+      border: 1.2px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      font-size: 14px;
+      line-height: 1;
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+
+    .heart-btn:active {
+      transform: scale(0.86);
+    }
+
+    .heart-btn.saved {
+      background: var(--rose-soft);
+      border-color: var(--rose-deep);
+      color: var(--rose-deep);
+    }
+
+    .card-title {
+      margin: 1px 0 0;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-benefit {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--ink-2);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 3px;
+    }
+
+    .price {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+
+    .price.sale {
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--rose);
+      color: var(--ink);
+      border: 1.4px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 var(--border-strong);
+      flex: none;
+    }
+
+    /* Chế độ lưới 2 cột (Lookbook) */
+    .items.grid-mode .card {
+      flex-direction: column;
+      padding: 8px;
+      gap: 7px;
+      border-radius: 16px;
+    }
+
+    .items.grid-mode .thumb-box {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .items.grid-mode .heart-btn {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      background: rgba(255, 255, 255, 0.92);
+      z-index: 3;
+    }
+
+    .items.grid-mode .card-title {
+      font-size: 13px;
+    }
+
+    .items.grid-mode .card-benefit {
+      display: none;
+    }
+
+    .items.grid-mode .card-foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+    }
+
+    .items.grid-mode .buy-btn {
+      width: 100%;
+      padding: 6px 8px;
+    }
+
+    /* Trạng thái trống */
+    .empty {
+      text-align: center;
+      padding: 30px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1.6px dashed var(--border-strong);
+    }
+
+    .empty p {
+      margin: 6px 0 12px;
+      font-family: var(--hand);
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+
+    .reset-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--butter);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--border-strong);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tip-pill {
+      background: var(--surface);
+      border: 1.2px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: var(--ink-2);
+      font-size: 11.5px;
+    }
+
+    .top-btn {
+      border: 1.4px solid var(--border-strong);
+      background: var(--butter);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--border-strong);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(14px);
+      background: var(--ink);
+      color: #fff9f4;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="app" id="top">
+    <!-- Header gọn ngang: mở ra thấy ngay tìm kiếm + sản phẩm -->
+    <header class="header-card">
+      <div class="avatar-box">
+        <img src="./assets/avatar.png" alt="Tiệm Đồ Người Lười" />
+      </div>
+      <div class="header-info">
+        <div class="brand-row">
+          <h1 class="brand-name">Tiệm Đồ Người Lười</h1>
+          <span class="items-badge">12 MÓN</span>
+        </div>
+        <div class="handle-line">
+          <button class="handle-btn" id="copy-handle" type="button" title="Copy ID">@tiemdonguoiluoi</button>
+          <span class="tagline">đồ xinh sống nhàn</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Thanh tìm kiếm sticky siêu gọn (~54px duy nhất) -->
+    <div class="search-sticky">
+      <div class="search-wrap">
+        <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Gõ mã #05, #06 hoặc tên món..." aria-label="Tìm theo mã clip hoặc tên món" />
+        <button class="clear-btn" id="clear-q" type="button" aria-label="Xóa tìm kiếm" hidden>×</button>
+      </div>
+    </div>
+
+    <!-- 1 hàng danh mục duy nhất + nút đổi kiểu xem -->
+    <nav class="cat-bar" aria-label="Danh mục">
+      <div class="cats" id="cats" role="tablist"></div>
+      <div class="view-toggle" role="group" aria-label="Kiểu xem">
+        <button class="v-btn active" id="view-list" type="button" aria-label="Xem danh sách" title="Danh sách">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        </button>
+        <button class="v-btn" id="view-grid" type="button" aria-label="Xem lưới 2 cột" title="Lưới 2 cột">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Khung tự động ghim 2 món vừa lên sóng gần ngày hôm nay nhất -->
+    <section class="spotlight" id="spotlight" aria-label="Vừa lên clip hôm nay">
+      <div class="spot-head">
+        <span class="spot-title"><span class="live-dot"></span>vừa lên clip gần nhất</span>
+        <span class="spot-sub">bấm mua luôn ↓</span>
+      </div>
+      <div class="spot-grid" id="spot-grid"></div>
+    </section>
+
+    <div class="list-head">
+      <span id="result-count"></span>
+      <button class="sort-btn" id="sort-toggle" type="button">mới nhất trước ⇅</button>
+    </div>
+
+    <section class="items" id="items" aria-live="polite"></section>
+
+    <footer class="footer">
+      <span class="tip-pill">mẹo: bấm vào món sẽ mở thẳng app để áp mã freeship & voucher</span>
+      <button class="top-btn" id="back-top" type="button">lên đầu trang ↑</button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRODUCTS = [{"code": "VD-01", "num": 1, "num_str": "01", "name": "Hộp bảo quản trưng bày nước hoa mỹ phẩm trong suốt ZenZone", "short_tag": "hộp zenzone", "benefit": "Mica dày trong veo không ố vàng, đựng mỹ phẩm & nước hoa gọn bàn", "price": "từ 139k", "proof": "", "category": "bàn xinh", "post_date": "2026-11-30", "pinned": false, "affiliate_url": "https://s.shopee.vn/5fqievBIhW", "video_file": "VD-01-hop-zenzone.mp4", "search_text": "hop bao quan trung bay nuoc hoa my pham trong suot zenzone hop zenzone mica day trong veo khong o vang, dung my pham & nuoc hoa gon ban ban xinh", "thumb": "./assets/thumbs/vd-01.jpg"}, {"code": "VD-02", "num": 2, "num_str": "02", "name": "Gương trang điểm có đèn LED 3 cánh gập gọn (Màu Trắng)", "short_tag": "gương led", "benefit": "3 chế độ sáng cảm ứng, sạc USB, gập gọn chống bụi", "price": "", "proof": "", "category": "bàn xinh", "post_date": "2026-11-30", "pinned": false, "affiliate_url": "https://s.shopee.vn/70M6M0p77J", "video_file": "VD-02-guong-led.mp4", "search_text": "guong trang diem co den led 3 canh gap gon (mau trang) guong led 3 che do sang cam ung, sac usb, gap gon chong bui ban xinh", "thumb": "./assets/thumbs/vd-02.jpg"}, {"code": "VD-03", "num": 3, "num_str": "03", "name": "Kệ Đa Năng 2/3/4 Tầng INOCHI Chính Hãng", "short_tag": "kệ inochi", "benefit": "Nhựa Nhật dày chắc 2–4 tầng, nhét khe trống gọn phòng trọ", "price": "từ 128k", "proof": "4.9★ · 50k+ bán", "category": "dọn gọn", "post_date": "2026-12-01", "pinned": false, "affiliate_url": "https://s.shopee.vn/6L6PmuBDAs", "video_file": "VD-03-ke-inochi.mp4", "search_text": "ke da nang 2/3/4 tang inochi chinh hang ke inochi nhua nhat day chac 2–4 tang, nhet khe trong gon phong tro don gon", "thumb": "./assets/thumbs/vd-03.jpg"}, {"code": "VD-04", "num": 4, "num_str": "04", "name": "Đèn Bàn LED 2 Cánh Tích Hợp Đồng Hồ & Nhiệt Độ", "short_tag": "đèn bàn led", "benefit": "2 cánh xòe rộng chống cận, có đồng hồ & ống cắm bút", "price": "từ 141k", "proof": "400k+ bán", "category": "bàn xinh", "post_date": "2026-12-01", "pinned": false, "affiliate_url": "https://s.shopee.vn/4LLLkuQmJ3", "video_file": "VD-04-den-ban-led.mp4", "search_text": "den ban led 2 canh tich hop dong ho & nhiet do den ban led 2 canh xoe rong chong can, co dong ho & ong cam but ban xinh", "thumb": "./assets/thumbs/vd-04.jpg"}, {"code": "VD-05", "num": 5, "num_str": "05", "name": "Chai Xịt Tẩy Dầu Mỡ & Cặn Canxi HiKit 500g", "short_tag": "xịt hikit", "benefit": "Xịt ủ lau nhẹ sạch dầu mỡ bếp từ & cặn canxi vòi inox", "price": "từ 60k–128k", "proof": "4.8★ · 200k+ bán", "category": "nhà bếp", "post_date": "2026-12-02", "pinned": false, "affiliate_url": "https://s.shopee.vn/2VtiJzW3Ga", "video_file": "VD-05-hikit-tay-dau-mo-bep.mp4", "search_text": "chai xit tay dau mo & can canxi hikit 500g xit hikit xit u lau nhe sach dau mo bep tu & can canxi voi inox nha bep", "thumb": "./assets/thumbs/vd-05.jpg"}, {"code": "VD-06", "num": 6, "num_str": "06", "name": "Ngũ Cốc Gạo Lứt Giòn CRỘP Befresco 380g", "short_tag": "ngũ cốc crộp", "benefit": "70% gạo lứt giòn + dâu sấy thật, 30 giây xong bữa sáng", "price": "từ 157k", "proof": "4.9★ · 60k+ bán", "category": "ăn sáng", "post_date": "2026-12-02", "pinned": false, "affiliate_url": "https://s.shopee.vn/AUw0JIWSJv", "video_file": "VD-06-ngu-coc-gion-crop.mp4", "search_text": "ngu coc gao lut gion crop befresco 380g ngu coc crop 70% gao lut gion + dau say that, 30 giay xong bua sang an sang", "thumb": "./assets/thumbs/vd-06.jpg"}, {"code": "VD-07", "num": 7, "num_str": "07", "name": "Kéo nhà bếp đa năng 6 trong 1 tách đôi FEEKA", "short_tag": "kéo bếp 6in1", "benefit": "Cắt xương, đánh vảy cá, nạo vỏ — có vỏ nam châm hít tủ lạnh", "price": "80k", "proof": "Yêu thích · 5★", "category": "nhà bếp", "post_date": "2026-12-03", "pinned": false, "affiliate_url": "https://s.shopee.vn/8VAxFlAti9", "video_file": "VD-07-keo-nha-bep-6in1.mp4", "search_text": "keo nha bep da nang 6 trong 1 tach doi feeka keo bep 6in1 cat xuong, danh vay ca, nao vo — co vo nam cham hit tu lanh nha bep", "thumb": "./assets/thumbs/vd-07.jpg"}, {"code": "VD-08", "num": 8, "num_str": "08", "name": "Bình Đựng Dầu Ăn 2 Trong 1 (Vừa Xịt Phun Sương Vừa Rót Tự Mở Nắp)", "short_tag": "bình dầu 2in1", "benefit": "Gạt 1 phát chuyển rót tự mở nắp & xịt phun sương không rớt dầu", "price": "~51k", "proof": "Yêu thích · 4.8★", "category": "nhà bếp", "post_date": "2026-12-03", "pinned": false, "affiliate_url": "https://s.shopee.vn/6An2TmqwMy", "video_file": "VD-08-binh-xit-dau-2in1.mp4", "search_text": "binh dung dau an 2 trong 1 (vua xit phun suong vua rot tu mo nap) binh dau 2in1 gat 1 phat chuyen rot tu mo nap & xit phun suong khong rot dau nha bep", "thumb": "./assets/thumbs/vd-08.jpg"}, {"code": "VD-09", "num": 9, "num_str": "09", "name": "Bộ Cọ Rửa Bình / Ly / Ống Hút Hình Hoa Tulip", "short_tag": "cọ hoa tulip", "benefit": "Bộ cọ rửa ly, bình giữ nhiệt & ống hút dựng gọn như chậu hoa", "price": "", "proof": "Mall · 20k+ bán", "category": "nhà bếp", "post_date": "2026-12-04", "pinned": false, "affiliate_url": "https://s.shopee.vn/7pvGStjJa0", "video_file": "VD-09-bo-co-rua-binh-hoa-tulip.mp4", "search_text": "bo co rua binh / ly / ong hut hinh hoa tulip co hoa tulip bo co rua ly, binh giu nhiet & ong hut dung gon nhu chau hoa nha bep", "thumb": "./assets/thumbs/vd-09.jpg"}, {"code": "VD-10", "num": 10, "num_str": "10", "name": "Kệ Úp Bát Đĩa Ray Trượt Dán Trong Tủ Bếp (Có Khay Hứng Nước)", "short_tag": "kệ bát trượt", "benefit": "Dán đáy tủ không khoan đục, ray kéo mượt kèm khay hứng nước", "price": "", "proof": "Yêu thích · 5.0★", "category": "nhà bếp", "post_date": "2026-12-04", "pinned": false, "affiliate_url": "https://s.shopee.vn/9Kk4Fhl3RM", "video_file": "VD-10-ke-up-bat-keo-truot.mp4", "search_text": "ke up bat dia ray truot dan trong tu bep (co khay hung nuoc) ke bat truot dan day tu khong khoan duc, ray keo muot kem khay hung nuoc nha bep", "thumb": "./assets/thumbs/vd-10.jpg"}, {"code": "VD-11", "num": 11, "num_str": "11", "name": "Hũ Đựng Gia Vị Thủy Tinh Nắp Bật 1 Tay Có Khay Gác Thìa & Gạt Định Lượng", "short_tag": "hũ gia vị", "benefit": "Nắp bật 1 tay, có khay gác thìa riêng & gờ gạt định lượng", "price": "~60k/hũ", "proof": "Yêu thích · 4.9★", "category": "nhà bếp", "post_date": "2026-12-05", "pinned": false, "affiliate_url": "https://s.shopee.vn/6An2U07cRQ", "video_file": "VD-11-hu-gia-vi-nap-bat.mp4", "search_text": "hu dung gia vi thuy tinh nap bat 1 tay co khay gac thia & gat dinh luong hu gia vi nap bat 1 tay, co khay gac thia rieng & go gat dinh luong nha bep", "thumb": "./assets/thumbs/vd-11.jpg"}, {"code": "VD-12", "num": 12, "num_str": "12", "name": "Kệ Để Nồi Cơm Điện 2 Tầng Có Khay Kéo Trượt Chống Đọng Hơi Nước (iKEDE)", "short_tag": "kệ nồi cơm", "benefit": "2 tầng chỉnh cao, khay kéo trượt thoát hơi chống hỏng tủ bếp", "price": "", "proof": "Yêu thích · 4.9★", "category": "nhà bếp", "post_date": "2026-12-05", "pinned": false, "affiliate_url": "https://s.shopee.vn/50b55vrPWB", "video_file": "VD-12-ke-de-noi-com-keo-truot.mp4", "search_text": "ke de noi com dien 2 tang co khay keo truot chong dong hoi nuoc (ikede) ke noi com 2 tang chinh cao, khay keo truot thoat hoi chong hong tu bep nha bep", "thumb": "./assets/thumbs/vd-12.jpg"}];
+    const SAVE_KEY = 'tdnl_saved_items_v2';
+
+    const state = {
+      q: '',
+      cat: 'tất cả',
+      newestFirst: true,
+      grid: false,
+      highlightNum: null,
+      saved: loadSaved(),
+    };
+
+    const elItems = document.getElementById('items');
+    const elCats = document.getElementById('cats');
+    const elSpot = document.getElementById('spotlight');
+    const elSpotGrid = document.getElementById('spot-grid');
+    const elQ = document.getElementById('q');
+    const elClear = document.getElementById('clear-q');
+    const elCount = document.getElementById('result-count');
+    const elSort = document.getElementById('sort-toggle');
+    const elToast = document.getElementById('toast');
+
+    function loadSaved() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(SAVE_KEY) || '[]');
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify([...state.saved]));
+      } catch {}
+    }
+
+    function stripAccents(str) {
+      return (str || '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => elToast.classList.remove('show'), 1800);
+    }
+
+    function getTodayIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    // Tự động chọn 2 món vừa lên sóng gần ngày hôm nay nhất (ưu tiên món đã tới lịch đăng)
+    function pickSpotlightProducts() {
+      const manual = PRODUCTS.filter(p => p.pinned);
+      if (manual.length >= 2) return manual.slice(0, 2);
+
+      const today = getTodayIso();
+      const released = PRODUCTS
+        .filter(p => p.post_date && p.post_date <= today)
+        .sort((a, b) => (b.post_date.localeCompare(a.post_date) || b.num - a.num));
+
+      const pool = released.length >= 2 ? released : PRODUCTS.slice().sort((a, b) => b.num - a.num);
+      const chosen = [...manual];
+      for (const p of pool) {
+        if (chosen.length >= 2) break;
+        if (!chosen.some(x => x.num === p.num)) chosen.push(p);
+      }
+      return chosen;
+    }
+
+    function buildSpotlight() {
+      const spot = pickSpotlightProducts();
+      if (!spot.length) {
+        elSpot.hidden = true;
+        return;
+      }
+      elSpotGrid.innerHTML = spot.map(p => `
+        <a class="spot-card" href="${escapeHtml(p.affiliate_url)}" target="_blank" rel="noopener noreferrer">
+          <div class="spot-top">
+            <div class="spot-thumb"><img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.name)}" /></div>
+            <div class="spot-meta">
+              <div class="spot-code-row">
+                <span class="spot-code">#${p.num_str}</span>
+                ${p.price ? `<span class="spot-price">${escapeHtml(p.price)}</span>` : ''}
+              </div>
+              <div class="spot-name">${escapeHtml(p.name)}</div>
+            </div>
+          </div>
+          <div class="spot-cta">mua ngay ↗</div>
+        </a>
+      `).join('');
+    }
+
+    function buildCategories() {
+      const order = ['tất cả', 'nhà bếp', 'bàn xinh', 'dọn gọn', 'ăn sáng'];
+      const present = new Set(PRODUCTS.map(p => p.category));
+      const cats = order.filter(c => c === 'tất cả' || present.has(c));
+      PRODUCTS.forEach(p => { if (!cats.includes(p.category)) cats.push(p.category); });
+
+      elCats.innerHTML = '';
+
+      // Nếu khách đã thả tim lưu món -> hiện tab "đã lưu ♥" ngay cạnh "tất cả"
+      const savedCount = PRODUCTS.filter(p => state.saved.has(p.num)).length;
+      if (savedCount > 0) {
+        cats.splice(1, 0, '__saved__');
+      } else if (state.cat === '__saved__') {
+        state.cat = 'tất cả';
+      }
+
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSavedTab = cat === '__saved__';
+        btn.className = 'cat-btn' + (isSavedTab ? ' saved-tab' : '') + (state.cat === cat ? ' active' : '');
+        if (isSavedTab) {
+          btn.textContent = `♥ đã lưu (${savedCount})`;
+        } else {
+          const cnt = cat === 'tất cả' ? PRODUCTS.length : PRODUCTS.filter(p => p.category === cat).length;
+          btn.textContent = `${cat} (${cnt})`;
+        }
+        btn.onclick = () => {
+          state.cat = cat;
+          buildCategories();
+          render();
+        };
+        elCats.appendChild(btn);
+      });
+    }
+
+    // Tìm kiếm thông minh: gõ số (5, 05, #05, vd05) khớp chính xác mã món, không bị lẫn với 5★ / 50k+
+    function filterAndScoreProducts() {
+      const rawQ = state.q.trim();
+      const normQ = stripAccents(rawQ);
+
+      let base = PRODUCTS.filter(p => {
+        if (state.cat === '__saved__') return state.saved.has(p.num);
+        if (state.cat !== 'tất cả' && p.category !== state.cat) return false;
+        return true;
+      });
+
+      if (!normQ) {
+        return base.slice().sort((a, b) => state.newestFirst ? b.num - a.num : a.num - b.num);
+      }
+
+      const numMatch = normQ.match(/^(?:#|vd[-\s]?|so\s*|mon\s*)?(\d{1,3})$/);
+      if (numMatch) {
+        const target = parseInt(numMatch[1], 10);
+        const exact = base.filter(p => p.num === target);
+        if (exact.length) return exact;
+        return base.filter(p => p.num_str.includes(numMatch[1]));
+      }
+
+      const tokens = normQ.split(/\s+/).filter(Boolean);
+      const scored = [];
+      for (const p of base) {
+        const allHit = tokens.every(t => p.search_text.includes(t) || p.num_str === t.replace(/^#/, ''));
+        if (!allHit) continue;
+        let score = 0;
+        const nName = stripAccents(p.name);
+        const nTag = stripAccents(p.short_tag);
+        if (nTag.includes(normQ)) score += 10;
+        if (nName.includes(normQ)) score += 6;
+        scored.push({ p, score });
+      }
+      scored.sort((a, b) => (b.score - a.score) || (state.newestFirst ? b.p.num - a.p.num : a.p.num - b.p.num));
+      return scored.map(x => x.p);
+    }
+
+    function render() {
+      const isFiltering = Boolean(state.q.trim()) || state.cat !== 'tất cả';
+      const spotNums = new Set(pickSpotlightProducts().map(p => p.num));
+
+      let list = filterAndScoreProducts();
+      // Khi đang ở chế độ mặc định (hiện khung ghim ở trên), ẩn 2 món đã ghim khỏi danh sách dưới để khỏi lặp mắt
+      if (!isFiltering && state.highlightNum === null) {
+        list = list.filter(p => !spotNums.has(p.num));
+      }
+
+      elSpot.hidden = isFiltering;
+
+      elItems.classList.toggle('grid-mode', state.grid);
+      if (state.q.trim()) {
+        elCount.textContent = `tìm thấy ${list.length} món cho "${state.q.trim()}"`;
+      } else if (state.cat === '__saved__') {
+        elCount.textContent = `đã lưu ${list.length} món để mua gộp`;
+      } else if (state.cat !== 'tất cả') {
+        elCount.textContent = `danh mục ${state.cat} · ${list.length} món`;
+      } else {
+        elCount.textContent = `các món khác trong tủ (${list.length} món)`;
+      }
+
+      if (!list.length) {
+        elItems.innerHTML = `
+          <div class="empty">
+            <div style="font-size:24px">✿</div>
+            <p>chưa thấy món khớp với "${escapeHtml(state.q.trim())}" rồi nè</p>
+            <button class="reset-btn" type="button" id="reset-search">xem lại toàn bộ tủ đồ</button>
+          </div>
+        `;
+        const rb = document.getElementById('reset-search');
+        if (rb) rb.onclick = () => {
+          state.q = '';
+          state.cat = 'tất cả';
+          elQ.value = '';
+          elClear.hidden = true;
+          buildCategories();
+          render();
+        };
+        return;
+      }
+
+      elItems.innerHTML = list.map(p => {
+        const tagCls = 'tag-' + (p.num % 4);
+        const isHl = state.highlightNum !== null && p.num === state.highlightNum;
+        const isSaved = state.saved.has(p.num);
+        const priceHtml = p.price
+          ? `<span class="price">${escapeHtml(p.price)}</span>`
+          : `<span class="price sale">xem giá sale</span>`;
+        const proofHtml = p.proof
+          ? `<span class="b-proof">${escapeHtml(p.proof)}</span>`
+          : '';
+
+        return `
+          <article class="card${isHl ? ' highlight-pulse' : ''}" id="item-${p.num_str}" data-href="${escapeHtml(p.affiliate_url)}">
+            <a class="thumb-box" href="${escapeHtml(p.affiliate_url)}" target="_blank" rel="noopener noreferrer">
+              <div class="thumb-frame">
+                <img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+              </div>
+              <span class="code-tag ${tagCls}">#${p.num_str}</span>
+            </a>
+            <div class="card-main">
+              <div>
+                <div class="card-top">
+                  <div class="badges">
+                    <span class="b-cat">${escapeHtml(p.category)}</span>
+                    ${proofHtml}
+                  </div>
+                  <button class="heart-btn${isSaved ? ' saved' : ''}" type="button" data-save="${p.num}" aria-label="Lưu món này" title="Lưu để mua gộp">
+                    ${isSaved ? '♥' : '♡'}
+                  </button>
+                </div>
+                <a href="${escapeHtml(p.affiliate_url)}" target="_blank" rel="noopener noreferrer">
+                  <h2 class="card-title">${escapeHtml(p.name)}</h2>
+                  <p class="card-benefit">${escapeHtml(p.benefit)}</p>
+                </a>
+              </div>
+              <div class="card-foot">
+                ${priceHtml}
+                <a class="buy-btn" href="${escapeHtml(p.affiliate_url)}" target="_blank" rel="noopener noreferrer">xem &amp; mua ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      elItems.querySelectorAll('.heart-btn').forEach(btn => {
+        btn.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const num = parseInt(btn.getAttribute('data-save'), 10);
+          if (state.saved.has(num)) {
+            state.saved.delete(num);
+            showToast('đã bỏ lưu món #' + String(num).padStart(2, '0'));
+          } else {
+            state.saved.add(num);
+            showToast('đã lưu món #' + String(num).padStart(2, '0') + ' ♥');
+          }
+          persistSaved();
+          buildCategories();
+          render();
+        };
+      });
+    }
+
+    elQ.addEventListener('input', () => {
+      state.q = elQ.value;
+      elClear.hidden = !state.q;
+      render();
+    });
+
+    elClear.addEventListener('click', () => {
+      state.q = '';
+      elQ.value = '';
+      elClear.hidden = true;
+      elQ.focus();
+      render();
+    });
+
+    elSort.addEventListener('click', () => {
+      state.newestFirst = !state.newestFirst;
+      elSort.textContent = state.newestFirst ? 'mới nhất trước ⇅' : 'từ #01 tới mới nhất ⇅';
+      render();
+    });
+
+    document.getElementById('view-list').onclick = () => {
+      state.grid = false;
+      document.getElementById('view-list').classList.add('active');
+      document.getElementById('view-grid').classList.remove('active');
+      render();
+    };
+
+    document.getElementById('view-grid').onclick = () => {
+      state.grid = true;
+      document.getElementById('view-grid').classList.add('active');
+      document.getElementById('view-list').classList.remove('active');
+      render();
+    };
+
+    document.getElementById('copy-handle').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText('@tiemdonguoiluoi');
+        showToast('đã copy @tiemdonguoiluoi');
+      } catch {
+        showToast('@tiemdonguoiluoi');
+      }
+    };
+
+    document.getElementById('back-top').onclick = () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Deep-link: ?m=06 hoặc #06 tự nhảy & sáng viền đúng món đó
+    function checkDeepLink() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get('m') || window.location.hash.replace('#', '');
+      const m = raw && raw.match(/(\d+)/);
+      if (m) {
+        const targetNum = parseInt(m[1], 10);
+        if (PRODUCTS.some(p => p.num === targetNum)) {
+          state.highlightNum = targetNum;
+          render();
+          const el = document.getElementById('item-' + String(targetNum).padStart(2, '0'));
+          if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
+        }
+      }
+    }
+
+    buildSpotlight();
+    buildCategories();
+    render();
+    checkDeepLink();
+  </script>
+</body>
+</html>
